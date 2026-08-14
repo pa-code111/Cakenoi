@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#08050f" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ของขวัญสำหรับเค้ก</title>
+  <meta name="description" content="ของขวัญวันเกิดสำหรับเค้ก — เว็บไซต์พิเศษพร้อมเกมจับคู่และจดหมายอวยพร">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta property="og:title" content="ของขวัญสำหรับเค้ก">
+  <meta property="og:description" content="ของขวัญวันเกิดสำหรับเค้ก — เว็บไซต์พิเศษพร้อมเกมจับคู่และจดหมายอวยพร">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>❤️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Itim&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=31" />
+</head>
+<body>
+  <canvas id="spaceCanvas" aria-hidden="true"></canvas>
+  <audio id="bgMusic" preload="auto" loop playsinline></audio>
+
+  <div class="top-controls" aria-label="ตัวควบคุมเว็บไซต์">
+    <button class="round-control" id="soundBtn" type="button" aria-label="เปิดหรือปิดเพลง" aria-pressed="true" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/></svg>
+    </button>
+    <button class="round-control" id="restartBtn" type="button" aria-label="เริ่มใหม่" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v6h6"/><path d="M5.5 15A8 8 0 1 0 7 7.5L4 10"/></svg>
+    </button>
+  </div>
+
+  <main id="app">
+    <!-- 1. หน้าแรกสแกนนิ้ว -->
+    <section class="screen active scan-screen" id="scanScreen" aria-labelledby="scanTitle">
+      <div class="scan-card">
+        <p class="kicker">A PRIVATE LITTLE SURPRISE</p>
+        <h1 id="scanTitle" data-text="scanTitle">ยืนยันตัวตน</h1>
+        <p class="scan-subtitle" data-text="scanSubtitle">สแกนนิ้ว</p>
+
+        <button class="fingerprint-button" id="fingerprintBtn" type="button" aria-label="แตะค้างเพื่อสแกน">
+          <svg class="progress-ring" viewBox="0 0 132 132" aria-hidden="true">
+            <circle class="ring-track" cx="66" cy="66" r="58" />
+            <circle class="ring-value" id="ringValue" cx="66" cy="66" r="58" />
+          </svg>
+          <svg class="fingerprint-icon" viewBox="0 0 96 96" aria-hidden="true">
+            <path d="M48 16c-18.2 0-33 14.8-33 33"/>
+            <path d="M81 49c0-18.2-14.8-33-33-33"/>
+            <path d="M24 52c0-13.3 10.7-24 24-24s24 10.7 24 24"/>
+            <path d="M32 55c0-8.8 7.2-16 16-16s16 7.2 16 16c0 17-5 27-12 31"/>
+            <path d="M42 87c-7-7-10-17-10-31"/>
+            <path d="M48 48c4.4 0 8 3.6 8 8 0 11-2.2 18.8-6 24"/>
+            <path d="M40 57c0 8 1.6 14.3 4.6 19"/>
+            <path d="M18 58c1 15 6.2 26 15 34"/>
+            <path d="M78 59c-.6 12.8-4.2 23-10.8 31"/>
+          </svg>
+          <svg class="cake-success-icon" viewBox="0 0 64 64" aria-hidden="true">
+            <!-- Candle Flame -->
+            <path d="M32 8c0 0-3 3.5-3 5.5s1.3 3.5 3 3.5 3-1.5 3-3.5-3-5.5-3-5.5z" fill="#ffb4df" />
+            <!-- Candle -->
+            <rect x="30.5" y="17" width="3" height="8" rx="1.5" fill="#fff" />
+            <!-- Top Tier Cake -->
+            <path d="M20 25h24v9c0 2.5-2 4.5-4.5 4.5h-15c-2.5 0-4.5-2-4.5-4.5v-9z" fill="#ff78c8" />
+            <path d="M20 25c1.5 2 3 2 4.5 0s3-2 4.5 0 3 2 4.5 0 3-2 4.5 0 3 2 4.5 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <!-- Bottom Tier Cake -->
+            <path d="M14 38.5h36v12c0 3-2.5 5.5-5.5 5.5h-25c-3 0-5.5-2.5-5.5-5.5v-12z" fill="#9b72ff" />
+            <path d="M14 38.5c2.25 3 4.5 3 6.75 0s4.5-3 6.75 0 4.5 3 6.75 0 4.5-3 6.75 0 4.5 3 6.75 0" stroke="#ffb4df" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </svg>
+          <span class="scan-percent" id="scanPercent">0%</span>
+        </button>
+
+        <p class="scan-status" id="scanStatus" data-text="scanInstruction" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 2. อุโมงค์ดาว -->
+    <section class="screen tunnel-screen" id="tunnelScreen" aria-live="polite">
+      <div class="tunnel-copy" id="tunnelCopy" data-text="tunnelText"></div>
+    </section>
+
+    <!-- 3. หัวใจดาวและเมนู -->
+    <section class="screen heart-screen" id="heartScreen" aria-labelledby="heartHeading">
+      <div class="heart-header">
+        <p class="heart-heading" id="heartHeading" data-text="heartPrompt"></p>
+        <p class="orbit-hint" data-text="orbitHint"></p>
+      </div>
+
+      <div class="heart-stage" id="heartStage">
+        <canvas id="heartCanvas" aria-hidden="true"></canvas>
+        <div class="orbit" id="orbit" aria-label="เมนูรอบหัวใจ">
+          <button class="orbit-item" id="gachaMenuBtn" type="button" data-target="gachaScreen">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><path d="M16 5v6m-6 5h12"/><circle cx="16" cy="16" r="3.5" fill="currentColor"/></svg>
+            </span>
+            <span class="menu-title" data-text="gachaMenuTitle"></span>
+            <span class="menu-caption" data-text="gachaMenuCaption"></span>
+          </button>
+
+          <button class="orbit-item" id="gameMenuBtn" type="button" data-target="gameScreen">
+            <span class="menu-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><rect x="5" y="7" width="14" height="18" rx="3"/><rect x="13" y="5" width="14" height="18" rx="3"/></svg>
+            </span>
+            <span class="menu-title" data-text="gameMenuTitle"></span>
+            <span class="menu-caption" data-text="gameMenuCaption"></span>
+          </button>
+
+        </div>
+        <button class="completion-btn" id="cakeUnlockBtn" type="button" hidden>
+          <span class="completion-sparkle"></span>
+          <span data-text="cakeUnlockCta"></span>
+        </button>
+
+
+      </div>
+    </section>
+
+    <!-- 4. จุดเทียน ขอพร และเป่าเค้ก -->
+    <section class="screen cake-screen" id="cakeScreen" aria-labelledby="cakeTitle">
+      <div class="cake-panel">
+        <h2 class="visually-hidden" id="cakeTitle" data-text="cakeTitle" tabindex="-1"></h2>
+        <div class="cake-art" id="cakeArt">
+          <img src="assets/images/cake/cake-heart-22-cutout-cropped.png" alt="เค้กหัวใจสีครีมชมพู เขียนว่า CAKE พร้อมเทียนเลข 22" />
+          <span class="candle-flame candle-flame--left" aria-hidden="true">
+            <i class="candle-flame__outer"></i>
+            <i class="candle-flame__inner"></i>
+            <i class="candle-flame__core"></i>
+          </span>
+          <span class="candle-flame candle-flame--right" aria-hidden="true">
+            <i class="candle-flame__outer"></i>
+            <i class="candle-flame__inner"></i>
+            <i class="candle-flame__core"></i>
+          </span>
+          <span class="flame-glow flame-glow--left" aria-hidden="true"></span>
+          <span class="flame-glow flame-glow--right" aria-hidden="true"></span>
+          <span class="candle-smoke candle-smoke--left" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="candle-smoke candle-smoke--right" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="cake-lighter" id="cakeLighter" aria-hidden="true">
+            <svg viewBox="0 0 110 190">
+              <defs>
+                <linearGradient id="lighterBody" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fff1ed"/>
+                  <stop offset=".52" stop-color="#f6b8c8"/>
+                  <stop offset="1" stop-color="#d87895"/>
+                </linearGradient>
+                <linearGradient id="lighterMetal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#fffdf5"/>
+                  <stop offset=".45" stop-color="#c9b8bc"/>
+                  <stop offset="1" stop-color="#78666f"/>
+                </linearGradient>
+                <radialGradient id="lighterFire" cx="50%" cy="70%" r="65%">
+                  <stop offset="0" stop-color="#e8f7ff"/>
+                  <stop offset=".28" stop-color="#83c8ff"/>
+                  <stop offset=".5" stop-color="#fff4a8"/>
+                  <stop offset="1" stop-color="#ff8b35"/>
+                </radialGradient>
+              </defs>
+              <g class="lighter-sparks" fill="none" stroke="#ffe49a" stroke-linecap="round">
+                <path d="M77 23 83 15"/><path d="M84 28 94 25"/><path d="M72 20 70 10"/>
+              </g>
+              <path class="lighter-flame" d="M75 30c-9-8-8-20 2-30 12 13 13 24 4 32-2 2-4 2-6-2Z" fill="url(#lighterFire)"/>
+              <rect x="19" y="67" width="70" height="112" rx="22" fill="url(#lighterBody)" stroke="#a95370" stroke-width="4"/>
+              <path d="M25 85c18-12 40-15 58-7v78c-14 12-39 15-58 3Z" fill="#fff" opacity=".11"/>
+              <path d="M30 67V44c0-12 9-21 21-21h31v44Z" fill="url(#lighterMetal)" stroke="#695a62" stroke-width="4"/>
+              <path d="M50 25v-9h30" fill="none" stroke="#695a62" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="68" cy="47" r="13" fill="#8e737e" stroke="#f4e8e7" stroke-width="3" stroke-dasharray="3 2"/>
+              <circle cx="68" cy="47" r="5" fill="#4f4248"/>
+              <path d="M39 53h14v13H39z" fill="#c46d89" stroke="#695a62" stroke-width="3"/>
+              <path d="M35 91h15" stroke="#fff8f2" stroke-width="7" stroke-linecap="round" opacity=".62"/>
+              <path d="M34 108h8" stroke="#fff8f2" stroke-width="4" stroke-linecap="round" opacity=".34"/>
+              <path d="M39 169c13 5 29 3 41-5" fill="none" stroke="#ad5873" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+            </svg>
+          </span>
+        </div>
+        <p class="cake-status" id="cakeStatus" data-text="cakeIntro" aria-live="polite"></p>
+        <button class="cake-action-btn" id="cakeActionBtn" type="button" data-text="cakeLightButton"></button>
+      </div>
+    </section>
+
+    <!-- 5. ตู้สุ่มกาชาปอง -->
+    <section class="screen content-screen gacha-screen" id="gachaScreen" aria-labelledby="gachaTitle">
+      <div class="panel gacha-panel">
+        <button class="back-button" type="button" data-go="heartScreen" aria-label="กลับไปหน้าหัวใจ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          <span>กลับ</span>
+        </button>
+
+        <p class="kicker">GACHAPON SURPRISE</p>
+        <h2 id="gachaTitle" data-text="gachaTitle"></h2>
+        <p class="panel-copy" data-text="gachaInstruction"></p>
+
+        <!-- ตู้กาชาปองแบบเหมือนเว็บ gacha-message.vercel.app 100% -->
+        <div class="machine-wrap">
+          <div class="machine-stage" id="gachaDome">
+            <img class="machine-back" src="assets/images/gacha/machine-back.png" alt="Gacha Machine Back" />
+
+            <div class="window-physics-area">
+              <img class="physics-capsule cap-1" src="assets/images/gacha/capsule-pink.png" alt="" />
+              <img class="physics-capsule cap-2" src="assets/images/gacha/capsule-blue.png" alt="" />
+              <img class="physics-capsule cap-3" src="assets/images/gacha/capsule-green.png" alt="" />
+              <img class="physics-capsule cap-4" src="assets/images/gacha/capsule-purple.png" alt="" />
+              <img class="physics-capsule cap-5" src="assets/images/gacha/capsule-pink.png" alt="" />
+              <img class="physics-capsule cap-6" src="assets/images/gacha/capsule-blue.png" alt="" />
+            </div>
+
+            <img class="machine-front" src="assets/images/gacha/machine-front.png" alt="Gacha Machine Front" />
+
+            <button class="dial-button" id="gachaDialBtn" type="button" aria-label="หมุนคันโยกกาชาปอง">
+              <img src="assets/images/gacha/dial.png" alt="Gacha Dial" />
+            </button>
+
+            <div class="output-capsule-area">
+              <button class="output-click-target" id="droppedCapsuleBtn" type="button" aria-label="แตะเพื่อเปิดไข่กาชาปอง" hidden>
+                <img class="output-capsule output-capsule--falling" src="assets/images/gacha/capsule-pink.png" alt="Output Capsule" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. เกมจับคู่ -->
+    <section class="screen content-screen" id="gameScreen" aria-labelledby="gameTitle">
+      <div class="panel game-panel">
+        <button class="back-button" type="button" data-go="heartScreen" aria-label="กลับไปหน้าหัวใจ">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          <span>กลับ</span>
+        </button>
+
+        <p class="kicker">MEMORY MATCH</p>
+        <h2 id="gameTitle" data-text="gameTitle"></h2>
+        <p class="panel-copy" data-text="gameInstruction"></p>
+
+        <div class="game-status" aria-live="polite">
+          <span id="movesText"></span>
+          <span id="pairsText"></span>
+        </div>
+
+        <div class="memory-grid" id="memoryGrid" aria-label="เกมจับคู่รูปภาพ"></div>
+        <div class="game-message" id="gameMessage" aria-live="polite"></div>
+
+        <div class="game-complete" id="gameComplete" hidden>
+          <div class="complete-star" aria-hidden="true"></div>
+          <strong data-text="gameCompleteTitle"></strong>
+          <span data-text="gameCompleteText"></span>
+        </div>
+
+        <div class="button-row">
+          <button class="soft-button" id="resetGameBtn" type="button" data-text="playAgain"></button>
+          <button class="primary-button" type="button" data-go="heartScreen" data-text="goToLetter"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. ซองจดหมาย ไม่มีหัวข้อก่อนเปิด -->
+    <section class="screen content-screen letter-screen" id="letterScreen" aria-label="จดหมายถึงเค้ก">
+      <div class="letter-stage">
+        <button class="back-button letter-back" type="button" data-go="heartScreen" aria-label="กลับไปหน้าหลัก">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+          <span>กลับ</span>
+        </button>
+
+        <button class="envelope-wrap" id="envelopeBtn" type="button" aria-expanded="false" aria-label="แตะตราประทับเพื่อเปิดจดหมาย">
+          <span class="letter-paper" id="letterPaper" aria-hidden="true">
+            <span class="letter-peek-hint" id="letterPeekHint">
+              <svg viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+              <span>แตะเพื่อดึงกระดาษออก</span>
+            </span>
+            <span class="letter-scroll" id="letterScroll">
+              <span class="letter-to" data-text="letterTo"></span>
+              <span class="letter-title" data-text="wishTitle"></span>
+              <span class="letter-paragraphs" id="wishParagraphs"></span>
+            </span>
+          </span>
+          <span class="envelope-body" aria-hidden="true"></span>
+          <span class="envelope-front-wrap" aria-hidden="true">
+            <span class="envelope-front"></span>
+          </span>
+          <span class="envelope-flap" aria-hidden="true"></span>
+          <span class="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><path d="M24 8c4 0 6 3 9 4 4 1 8 0 9 4 1 3-1 6 0 9 1 4 4 6 1 10-2 3-6 2-9 4-3 2-5 6-10 4-4 2-7-2-10-4-3-2-8-1-9-5-2-4 2-7 2-11 0-4-4-7-2-11 2-4 7-3 10-5 3-2 4-6 9-5Z"/><path d="m17 25 5 5 10-12"/></svg>
+          </span>
+          <span class="sealed-note" data-text="sealedHint"></span>
+        </button>
+
+        <div class="letter-actions" id="letterActions" hidden>
+          <button class="primary-button" id="letterContinueBtn" type="button" data-text="goToFinal"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ฉากดาวก่อนหน้าสุดท้าย -->
+    <section class="screen ending-screen" id="endingScreen" aria-label="ฉากดาวก่อนจบ">
+      <canvas id="endingCanvas" aria-hidden="true"></canvas>
+      
+      <!-- การ์ดข้อความจบ ลอยอยู่บนฉากดาว (endingScreen) -->
+      <div class="final-card-overlay" id="finalCardOverlay" hidden>
+        <div class="final-card">
+          <p class="kicker">THE END, FOR NOW</p>
+          <h2 id="finalTitle" data-text="finalTitle"></h2>
+          <p class="final-main" data-text="finalMain"></p>
+          <p class="final-food" data-text="finalFood"></p>
+          <div class="signature" data-text="signature"></div>
+          <button class="soft-button" id="againBtn" type="button" data-text="watchAgain"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal แสดงการ์ดคูปองกาชาปองแบบรูปตั๋ววาดมือสุดน่ารัก -->
+    <div class="coupon-modal-backdrop" id="couponModal" role="dialog" aria-modal="true" aria-label="คูปองพิเศษ" hidden>
+      <div class="coupon-card-dialog coupon-ticket-dialog">
+        <button class="modal-close-btn" id="closeCouponBtn" type="button" aria-label="ปิด">✕</button>
+        
+        <div class="coupon-badge-top">SPECIAL COUPON UNLOCKED</div>
+        
+        <!-- รูปการ์ดตั๋วคูปองแบบวาดมือตรงตามรูปอ้างอิง -->
+        <div class="handdrawn-ticket-wrap">
+          <img id="couponImage" class="handdrawn-ticket-img" src="assets/photos/coupon-ticket-handdrawn-v2.png" alt="คูปอง free kisses, uses: unlimited, expires: forever" />
+        </div>
+
+        <p class="coupon-desc" id="couponDesc">คูปองนี้ใช้เมื่อไหร่ก็ได้ ไม่มีวันหมดอายุเลยนะ!</p>
+
+        <div class="modal-action-row">
+          <button class="gacha-secondary-btn gacha-download-btn" id="downloadCouponBtn" type="button" aria-label="ดาวน์โหลดรูปตั๋วคูปอง">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>ดาวน์โหลดตั๋ว</span>
+          </button>
+          <button class="gacha-secondary-btn" id="spinAgainBtn" type="button">หมุนอีกรอบ</button>
+          <button class="gacha-primary-btn" type="button" data-go="heartScreen">กลับหน้าหลัก</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal แจ้งเตือนเมื่อหมุนกาชาได้ไข่เรียบร้อยแล้ว -->
+    <div class="coupon-modal-backdrop" id="capsuleResultModal" role="dialog" aria-modal="true" aria-label="ผลหมุนกาชาปอง" hidden>
+      <div class="coupon-card-dialog capsule-result-dialog">
+        <button class="modal-close-btn" id="closeCapsuleResultBtn" type="button" aria-label="ปิด">✕</button>
+        <div class="coupon-badge-top">GACHAPON UNLOCKED</div>
+        <div class="capsule-result-art">
+          <img src="assets/images/gacha/capsule-pink.png" alt="Capsule Pink" class="capsule-bounce-img" />
+        </div>
+        <h3 class="capsule-result-title">หมุนได้ไข่กาชาปองแล้ว!</h3>
+        <p class="capsule-result-text">มีคูปองลับซ่อนอยู่ข้างในไข่ใบนี้ กดเปิดดูได้เลย!</p>
+        <button class="primary-button modal-open-ticket-btn" id="openCapsuleModalBtn" type="button">
+          <span>เปิดดูคูปองเลย!</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="message-notification" id="messageNotification" role="status" aria-live="assertive" hidden>
+    <button class="message-notification__button" id="messageNotificationBtn" type="button">
+      <span class="message-notification__icon" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><rect x="4" y="7" width="24" height="18" rx="5"/><path d="m6 10 10 8 10-8"/></svg>
+      </span>
+      <span class="message-notification__copy">
+        <strong data-text="notificationTitle"></strong>
+        <span data-text="notificationSender"></span>
+        <small data-text="notificationBody"></small>
+      </span>
+    </button>
+  </div>
+
+  <noscript><div class="noscript">เว็บไซต์นี้ต้องเปิด JavaScript จึงจะแสดงแอนิเมชันได้</div></noscript>
+  <script src="config.js?v=36"></script>
+  <script src="app.js?v=37"></script>
+</body>
+</html>
